@@ -6,7 +6,7 @@
 
 1. **Memory Galaxy (`/galaxy`)** — Interactive celestial star-map and timeline view with photographs, notes, audio, video, favorites, and search.
 2. **Daily Discovery (`/discovery`)** — Daily content scheduled in **Asia/Dhaka (Bangladesh Standard Time)** with archive history.
-3. **Question Room (`/questions`)** — Reflective prompts with private answers (explicit opt-in sharing only).
+3. **Question Room (`/questions`)** — Reflective prompts with owner-only private answers; even Admin cannot read them.
 4. **Letter Archive (`/letters`)** — Categorized digital letters with scheduled opening times and read status.
 5. **Time Machine (`/time-machine`)** — Past, Present, and Future timeline featuring the editable recurring **October 13** birthday marker.
 6. **Hidden Universe (`/hidden`)** — Clues and optional passphrase-protected discoveries.
