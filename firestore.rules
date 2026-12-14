@@ -32,10 +32,20 @@ service cloud.firestore {
 
     function isVerifiedUser() {
       return isSignedIn() && (
-        request.auth.token.email_verified == true ||
         (
           request.auth.token.email == 'hiramoniworld@gmail.com' &&
-          request.auth.token.firebase.sign_in_provider == 'password'
+          (
+            request.auth.token.email_verified == true ||
+            request.auth.token.firebase.sign_in_provider == 'password'
+          )
+        ) ||
+        (
+          request.auth.token.email == 'hiramoniamar@gmail.com' &&
+          request.auth.token.email_verified == true
+        ) ||
+        (
+          request.auth.token.email_verified == true &&
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid))
         )
       );
     }
