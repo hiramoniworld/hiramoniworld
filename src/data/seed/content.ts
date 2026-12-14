@@ -8,9 +8,6 @@ export type SeedCollection = {
   records: SeedRecord[];
 };
 
-const published = 'published' as const;
-const draft = 'draft' as const;
-
 export const seedCollections: SeedCollection[] = [
   {
     collection: 'memories',
