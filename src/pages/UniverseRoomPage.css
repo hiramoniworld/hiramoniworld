@@ -1,0 +1,619 @@
+.hira-room-page {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 34px clamp(14px, 3vw, 42px) 48px;
+  color: #eef0ff;
+}
+.room-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+.room-eyebrow {
+  margin: 0 0 8px;
+  color: rgba(226, 194, 122, .82);
+  font: 10px/1.4 var(--font-mono);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+.room-topline h1 {
+  margin: 0;
+  font: 500 clamp(26px, 4vw, 42px)/1.08 var(--font-display);
+  color: #fff7e7;
+}
+.room-intro {
+  max-width: 680px;
+  margin: 10px 0 0;
+  color: rgba(218, 221, 241, .75);
+  font-size: 13px;
+  line-height: 1.75;
+}
+.room-progress-card {
+  width: min(260px, 33vw);
+  min-width: 180px;
+  border: 1px solid rgba(180, 175, 229, .22);
+  border-radius: 16px;
+  padding: 12px 15px;
+  background: linear-gradient(145deg, rgba(24, 25, 55, .78), rgba(8, 11, 28, .82));
+  box-shadow: 0 12px 42px rgba(0,0,0,.2);
+}
+.room-progress-card > span {
+  display: block;
+  color: #b8b8d2;
+  font: 9px var(--font-mono);
+  letter-spacing: .2em;
+}
+.room-progress-card strong {
+  display: inline-block;
+  margin: 3px 0 6px;
+  font: 26px var(--font-mono);
+  color: #f6dc9d;
+}
+.room-progress-card small {
+  display: block;
+  margin-top: 7px;
+  color: #a6a8c6;
+  font-size: 10px;
+}
+.room-progress-track {
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(255,255,255,.1);
+}
+.room-progress-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #9888e9, #f2cf88);
+  transition: width .35s ease;
+}
+.room-stage {
+  position: relative;
+  isolation: isolate;
+  height: min(74vh, 790px);
+  min-height: 650px;
+  overflow: hidden;
+  border: 1px solid rgba(180, 179, 232, .26);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 48% 30%, rgba(87, 78, 151, .42), transparent 50%),
+    linear-gradient(180deg, #10152f 0%, #17142f 43%, #090c1d 100%);
+  box-shadow: 0 25px 90px rgba(0,0,0,.36), inset 0 0 80px rgba(118, 112, 201, .08);
+  perspective: 1300px;
+  cursor: crosshair;
+}
+.room-nebula-backdrop {
+  position: absolute;
+  inset: -18%;
+  z-index: -4;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 18% 30%, rgba(166, 116, 205, .19), transparent 30%),
+    radial-gradient(ellipse at 78% 19%, rgba(71, 115, 175, .22), transparent 33%),
+    radial-gradient(ellipse at 54% 80%, rgba(131, 94, 159, .18), transparent 30%);
+  filter: blur(18px);
+  animation: room-nebula-drift 28s ease-in-out infinite alternate;
+}
+.room-window-glow {
+  position: absolute;
+  z-index: -2;
+  width: 46%;
+  height: 55%;
+  left: 27%;
+  top: 4%;
+  border-radius: 50%;
+  background: rgba(112, 107, 184, .16);
+  filter: blur(80px);
+}
+.room-back-wall {
+  position: absolute;
+  z-index: -1;
+  left: 9%;
+  right: 9%;
+  top: 6%;
+  height: 70%;
+  overflow: hidden;
+  border: 1px solid rgba(201, 197, 245, .16);
+  border-bottom: 0;
+  border-radius: 48% 48% 4px 4px / 22% 22% 3px 3px;
+  background:
+    linear-gradient(90deg, rgba(24, 25, 58, .8), rgba(39, 34, 74, .7) 48%, rgba(18, 24, 53, .84)),
+    radial-gradient(ellipse at 50% 20%, rgba(148, 136, 204, .25), transparent 65%);
+  box-shadow: inset 0 0 70px rgba(4, 7, 20, .72), 0 0 45px rgba(139, 120, 205, .06);
+  transform: rotateX(2deg) translateZ(-70px);
+  transform-style: preserve-3d;
+}
+.room-window-frame {
+  position: absolute;
+  width: 42%;
+  height: 72%;
+  left: 29%;
+  top: 8%;
+  overflow: hidden;
+  border: 10px solid rgba(17, 18, 42, .84);
+  border-radius: 48% 48% 8px 8px / 24% 24% 3px 3px;
+  background:
+    radial-gradient(circle at 24% 22%, rgba(255,255,255,.92) 0 1px, transparent 2px),
+    radial-gradient(circle at 77% 18%, rgba(255,255,255,.72) 0 1px, transparent 2px),
+    radial-gradient(circle at 58% 38%, rgba(225,218,255,.8) 0 1px, transparent 2px),
+    radial-gradient(ellipse at 60% 56%, rgba(149,106,177,.75), transparent 48%),
+    radial-gradient(ellipse at 28% 70%, rgba(70,103,171,.65), transparent 55%),
+    linear-gradient(180deg, #080e27, #18183c 70%, #0a1024);
+  box-shadow: 0 0 0 2px rgba(214, 201, 255, .16), 0 0 60px rgba(133, 119, 211, .24);
+}
+.room-window-stars {
+  position: absolute;
+  inset: 0;
+  opacity: .75;
+  background-image:
+    radial-gradient(circle, #fff 0 1px, transparent 1.8px),
+    radial-gradient(circle, #c9d5ff 0 1px, transparent 1.5px);
+  background-size: 43px 47px, 69px 61px;
+  background-position: 2px 4px, 19px 23px;
+}
+.room-window-planet {
+  position: absolute;
+  width: 25%;
+  aspect-ratio: 1;
+  left: 39%;
+  top: 35%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 31% 25%, #fff4d8, transparent 7%),
+    radial-gradient(circle at 34% 32%, #c7c1f0, #6d78b6 38%, #28345f 72%, #10172e);
+  box-shadow: inset -16px -9px 20px rgba(0,0,0,.65), 0 0 38px rgba(157, 157, 231, .3);
+  animation: room-planet-float 12s ease-in-out infinite;
+}
+.room-window-nebula {
+  position: absolute;
+  width: 100%;
+  height: 34%;
+  left: 2%;
+  bottom: 8%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(180,128,190,.3), rgba(87,120,177,.18) 42%, transparent 70%);
+  filter: blur(18px);
+}
+.room-wall-arch {
+  position: absolute;
+  top: -6%;
+  width: 24%;
+  height: 90%;
+  border: 1px solid rgba(194, 181, 228, .12);
+  border-radius: 50% 50% 2px 2px;
+  opacity: .5;
+}
+.room-wall-arch--left { left: 5%; }
+.room-wall-arch--right { right: 5%; }
+.room-side-wall {
+  position: absolute;
+  z-index: -1;
+  top: 15%;
+  width: 17%;
+  height: 63%;
+  border: 1px solid rgba(189, 176, 231, .12);
+  background: linear-gradient(90deg, rgba(13, 18, 42, .82), rgba(39, 32, 67, .34));
+  box-shadow: inset 0 0 46px rgba(3, 7, 20, .68);
+}
+.room-side-wall--left {
+  left: -3%;
+  transform-origin: left center;
+  transform: rotateY(52deg);
+}
+.room-side-wall--right {
+  right: -3%;
+  transform-origin: right center;
+  transform: rotateY(-52deg);
+}
+.room-floor-plane {
+  position: absolute;
+  z-index: -1;
+  left: 7%;
+  right: 7%;
+  bottom: -28%;
+  height: 66%;
+  border: 1px solid rgba(186, 169, 225, .18);
+  border-radius: 50% 50% 0 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(132, 113, 184, .35), transparent 55%),
+    linear-gradient(180deg, rgba(42, 36, 72, .72), rgba(6, 10, 25, .96));
+  transform: rotateX(68deg) translateZ(10px);
+  transform-origin: center top;
+  box-shadow: 0 -20px 65px rgba(131, 104, 192, .12);
+}
+.room-floor-lines {
+  position: absolute;
+  inset: 0;
+  opacity: .36;
+  border-radius: inherit;
+  background:
+    linear-gradient(rgba(190, 176, 231, .13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(190, 176, 231, .13) 1px, transparent 1px);
+  background-size: 52px 34px;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+}
+.room-fog-layer {
+  position: absolute;
+  z-index: 8;
+  pointer-events: none;
+  width: 78%;
+  height: 17%;
+  left: -10%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(176, 168, 217, .14), rgba(124, 129, 182, .07) 45%, transparent 72%);
+  filter: blur(25px);
+}
+.room-fog-layer--one { bottom: 3%; animation: room-fog 21s ease-in-out infinite alternate; }
+.room-fog-layer--two { bottom: 20%; left: 36%; opacity: .55; animation: room-fog 28s ease-in-out infinite alternate-reverse; }
+.room-light-rays {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .38;
+  background: linear-gradient(110deg, transparent 35%, rgba(199, 185, 255, .08) 48%, transparent 62%);
+  mix-blend-mode: screen;
+}
+.room-world-label {
+  position: absolute;
+  z-index: 12;
+  left: 20px;
+  top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(235, 228, 255, .72);
+  font: 9px var(--font-mono);
+  letter-spacing: .13em;
+}
+.room-world-dot, .room-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a7e0c4;
+  box-shadow: 0 0 12px #8ce5b5;
+}
+.room-lore-orb {
+  position: absolute;
+  z-index: 10;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  color: #e8dfff;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: filter .25s ease, transform .25s ease;
+}
+.room-lore-orb > svg {
+  width: 25px;
+  height: 25px;
+  padding: 5px;
+  border: 1px solid rgba(240, 223, 255, .5);
+  border-radius: 50%;
+  color: #ffe4a6;
+  background: rgba(83, 72, 133, .55);
+  box-shadow: 0 0 20px rgba(202, 173, 255, .4), inset 0 0 12px rgba(255,255,255,.12);
+  animation: room-orb-float 4s ease-in-out infinite;
+}
+.room-lore-orb > span {
+  max-width: 110px;
+  color: rgba(239, 232, 255, .84);
+  font: 9px var(--font-sans);
+  text-shadow: 0 2px 8px #080a1a;
+  white-space: nowrap;
+}
+.room-lore-orb:hover, .room-lore-orb:focus-visible {
+  z-index: 20;
+  transform: translate(-50%, -50%) scale(1.16);
+  filter: brightness(1.3);
+}
+.room-lore-orb--bonus > svg {
+  color: #fff4ba;
+  border-color: rgba(255, 222, 140, .8);
+  background: rgba(125, 86, 45, .55);
+  box-shadow: 0 0 25px rgba(255, 206, 123, .58);
+}
+.room-lore-orb em {
+  position: absolute;
+  top: -11px;
+  right: -21px;
+  color: #ffe6ad;
+  font: normal 8px var(--font-mono);
+  letter-spacing: .1em;
+}
+.room-portals { position: absolute; inset: 0; z-index: 7; transform-style: preserve-3d; }
+.room-portal {
+  position: absolute;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 124px;
+  padding: 0;
+  border: 0;
+  color: #f7f0ff;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-50%, -50%) translateZ(45px);
+  transition: transform .3s ease, filter .3s ease;
+}
+.room-portal-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(210, 191, 255, .68);
+  border-radius: 50%;
+  color: #f3ddff;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255,255,255,.27), transparent 44%),
+    radial-gradient(circle, rgba(126, 100, 190, .55), rgba(22, 26, 56, .85));
+  box-shadow: 0 0 0 5px rgba(167, 149, 232, .08), 0 0 24px rgba(176, 147, 255, .32), inset 0 0 21px rgba(255,255,255,.12);
+  animation: room-portal-hover 5s ease-in-out infinite;
+}
+.room-portal-ring::before, .room-portal-ring::after {
+  position: absolute;
+  content: "";
+  inset: -7px;
+  border: 1px solid rgba(225, 207, 255, .25);
+  border-radius: 50%;
+  transform: rotateX(68deg);
+}
+.room-portal-ring::after {
+  inset: -11px;
+  border-color: rgba(255, 215, 153, .16);
+  transform: rotateY(68deg);
+}
+.room-portal-ring svg { width: 23px; height: 23px; stroke-width: 1.7; }
+.room-portal-label {
+  max-width: 124px;
+  color: rgba(250, 243, 255, .95);
+  font-size: 10px;
+  line-height: 1.25;
+  text-align: center;
+  text-shadow: 0 2px 12px #08091a, 0 0 8px #10102c;
+}
+.room-portal-action {
+  color: rgba(224, 202, 255, .58);
+  font: 7px var(--font-mono);
+  letter-spacing: .12em;
+  opacity: .76;
+  text-shadow: 0 2px 7px #070a19;
+}
+.room-portal:hover, .room-portal:focus-visible, .room-portal.is-nearby {
+  z-index: 18;
+  transform: translate(-50%, -50%) translateZ(80px) scale(1.15);
+  filter: brightness(1.22);
+}
+.room-portal.is-nearby .room-portal-ring {
+  border-color: #ffe3a4;
+  color: #fff1c9;
+  box-shadow: 0 0 0 7px rgba(245, 203, 132, .12), 0 0 40px rgba(250, 210, 143, .64);
+}
+.room-portal.is-nearby .room-portal-action { color: #ffe4aa; opacity: 1; }
+.room-girl {
+  position: absolute;
+  z-index: 16;
+  width: 100px;
+  transform: translate(-50%, -82%);
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 10px 12px rgba(0,0,0,.42));
+  transition: left .58s cubic-bezier(.2,.75,.2,1), top .58s cubic-bezier(.2,.75,.2,1);
+  pointer-events: none;
+}
+.room-girl svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  animation: room-girl-idle 3.5s ease-in-out infinite;
+}
+.room-girl-shadow {
+  position: absolute;
+  z-index: -1;
+  left: 18%;
+  right: 18%;
+  bottom: 2%;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(2, 4, 16, .7);
+  filter: blur(7px);
+}
+.room-girl-caption {
+  display: block;
+  margin-top: -1px;
+  color: rgba(255, 230, 179, .84);
+  font: 7px var(--font-mono);
+  letter-spacing: .14em;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 2px 8px #090b1d;
+}
+.room-girl.is-still svg { animation: none; }
+.room-controls {
+  position: absolute;
+  z-index: 24;
+  left: 18px;
+  bottom: 18px;
+  display: grid;
+  gap: 4px;
+  padding: 7px;
+  border: 1px solid rgba(209, 198, 245, .24);
+  border-radius: 13px;
+  background: rgba(7, 10, 27, .56);
+  backdrop-filter: blur(12px);
+}
+.room-controls > button, .room-controls > div button {
+  display: inline-grid;
+  place-items: center;
+  width: 29px;
+  height: 27px;
+  border: 1px solid rgba(198, 188, 242, .18);
+  border-radius: 7px;
+  color: #ece4ff;
+  background: rgba(97, 83, 153, .24);
+  cursor: pointer;
+}
+.room-controls > button { justify-self: center; }
+.room-controls > div { display: flex; gap: 4px; }
+.room-controls svg { width: 14px; height: 14px; }
+.room-controls button:hover { color: #ffe6ad; border-color: rgba(255, 221, 155, .5); }
+.room-stage-hint {
+  position: absolute;
+  z-index: 20;
+  right: 18px;
+  bottom: 22px;
+  color: rgba(224, 223, 245, .62);
+  font: 9px var(--font-mono);
+  letter-spacing: .04em;
+  text-align: right;
+}
+.room-bottom-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 4px 0;
+  color: #a8a9c2;
+  font-size: 10px;
+}
+.room-bottom-bar p { display: flex; align-items: center; gap: 8px; margin: 0; }
+.room-live-dot { display: inline-block; width: 5px; height: 5px; }
+.room-modal-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(3, 5, 16, .72);
+  backdrop-filter: blur(14px);
+}
+.room-modal {
+  position: relative;
+  width: min(480px, 100%);
+  padding: 34px 30px 30px;
+  border: 1px solid rgba(222, 201, 255, .35);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(118, 94, 169, .25), transparent 62%),
+    linear-gradient(145deg, #17182f, #0b1021 80%);
+  box-shadow: 0 30px 100px rgba(0,0,0,.58), inset 0 0 45px rgba(165, 138, 220, .06);
+}
+.room-modal-close {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(221, 213, 249, .2);
+  border-radius: 50%;
+  color: #ddd5f7;
+  background: rgba(255,255,255,.04);
+  cursor: pointer;
+}
+.room-modal-close svg { width: 16px; height: 16px; }
+.room-modal-kicker {
+  display: block;
+  margin-bottom: 11px;
+  color: #e7c982;
+  font: 9px var(--font-mono);
+  letter-spacing: .18em;
+}
+.room-modal h2 {
+  margin: 0;
+  color: #fff2dc;
+  font: 500 32px/1.15 var(--font-display);
+}
+.room-modal p {
+  margin: 14px 0 24px;
+  color: #c3c4d8;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.room-enter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  color: #151323;
+  background: linear-gradient(120deg, #f2d69d, #d9bdff);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .2s ease, filter .2s ease;
+}
+.room-enter-button:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.room-enter-button svg { width: 15px; height: 15px; }
+.room-enter-button--quiet {
+  color: #f0e9ff;
+  background: rgba(164, 145, 220, .2);
+  border: 1px solid rgba(204, 191, 244, .3);
+}
+@keyframes room-nebula-drift {
+  from { transform: translate3d(-2%, 0, 0) scale(1); }
+  to { transform: translate3d(3%, -2%, 0) scale(1.1); }
+}
+@keyframes room-planet-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+@keyframes room-orb-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes room-portal-hover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes room-girl-idle {
+  0%, 100% { transform: translateY(0) rotate(-.7deg); }
+  50% { transform: translateY(-4px) rotate(.7deg); }
+}
+@keyframes room-fog {
+  from { transform: translateX(-6%) scaleX(1); opacity: .55; }
+  to { transform: translateX(20%) scaleX(1.2); opacity: .95; }
+}
+@media (max-width: 760px) {
+  .hira-room-page { padding: 25px 12px 34px; }
+  .room-topline { align-items: start; flex-direction: column; gap: 14px; }
+  .room-progress-card { width: 100%; }
+  .room-stage { height: 76vh; min-height: 700px; border-radius: 17px; }
+  .room-portal { width: 85px; gap: 3px; }
+  .room-portal-ring { width: 42px; height: 42px; }
+  .room-portal-ring svg { width: 18px; height: 18px; }
+  .room-portal-label { max-width: 88px; font-size: 8px; }
+  .room-portal-action { font-size: 6px; }
+  .room-lore-orb > svg { width: 21px; height: 21px; }
+  .room-lore-orb > span { max-width: 78px; font-size: 7px; }
+  .room-girl { width: 78px; }
+  .room-world-label { left: 12px; top: 13px; font-size: 7px; }
+  .room-bottom-bar { flex-direction: column; gap: 7px; }
+  .room-stage-hint { right: 10px; bottom: 13px; max-width: 140px; font-size: 7px; }
+  .room-controls { left: 10px; bottom: 10px; }
+}
+@media (max-width: 430px) {
+  .room-portal { width: 72px; }
+  .room-portal-ring { width: 37px; height: 37px; }
+  .room-portal-label { max-width: 72px; font-size: 7px; }
+  .room-portal-action { display: none; }
+  .room-girl { width: 68px; }
+  .room-window-frame { width: 48%; left: 26%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .room-nebula-backdrop, .room-window-planet, .room-lore-orb > svg,
+  .room-portal-ring, .room-girl svg, .room-fog-layer { animation: none !important; }
+  .room-portal, .room-girl, .room-enter-button, .room-progress-track i { transition: none !important; }
+}
