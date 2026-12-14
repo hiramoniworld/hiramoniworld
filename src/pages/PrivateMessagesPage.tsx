@@ -89,8 +89,8 @@ export const PrivateMessagesPage: React.FC = () => {
               title={isBn ? 'এখনো কোনো বার্তা আদান-প্রদান হয়নি' : 'No messages yet'}
               subtitle={
                 isBn
-                  ? 'ইচ্ছে হলে নিচের ঘরে নির্মাতার জন্য একটি বার্তা লিখে পাঠাতে পারো।'
-                  : 'Whenever you feel like leaving a note for The Creator, you can write below.'
+                  ? 'এখানে তুই নিজের মতো করে লিখতে পারিস। তোর পাঠানো মেসেজ Admin Inbox-এ পৌঁছাবে। উত্তর হাতে লিখে দেওয়া হবে। এটি স্বয়ংক্রিয় AI কথোপকথন নয়।'
+                  : 'Write whenever you like. Your message reaches the Admin Inbox and replies are written manually; this is not an automated AI chat.'
               }
             />
           ) : (
