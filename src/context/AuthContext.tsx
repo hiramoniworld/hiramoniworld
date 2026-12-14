@@ -209,7 +209,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch (err) {
       const raw = err instanceof Error ? err.message : 'Passwordless sign-in failed.';
       const msg = raw.includes('auth/operation-not-allowed')
-        ? 'Email link sign-in is not enabled in Firebase Console yet. Enable Authentication → Sign-in method → Email/Password → Email link (passwordless).'
+        ? 'Firebase has Email link sign-in switched off for this project. You can use “Continue with Google” below right now (no HIRA password needed). To enable email links, open Firebase Authentication → Sign-in method → Email/Password → Email link (passwordless) and switch it on.'
         : raw.includes('auth/unauthorized-continue-uri') || raw.includes('auth/invalid-continue-uri')
         ? 'Add this website domain to Firebase Authentication → Settings → Authorized domains, then try again.'
         : raw;
