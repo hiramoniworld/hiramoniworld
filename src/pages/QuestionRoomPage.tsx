@@ -90,8 +90,7 @@ export const QuestionRoomPage: React.FC = () => {
         user.uid,
         activeQuestion.id,
         draftText,
-        nextSaved,
-        false
+        nextSaved
       );
       const myResps = await listMyQuestionResponses(user.uid);
       const map: Record<string, PrivateQuestionResponse> = {};
