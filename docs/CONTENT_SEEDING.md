@@ -4,7 +4,7 @@ This repository includes a deliberately opt-in Firestore seed utility. It is nev
 
 ## What it creates
 
-The catalogue in `src/data/seed/content.ts` contains a small initial library for the existing collections: two personal memory drafts, twelve daily discoveries, twenty reflection questions, five letter drafts, two timeline drafts, three hidden discoveries, three fiction chapters, and five science articles. The Time Machine already displays an editable recurring October 13 marker from its existing site settings, so the seed does not create a duplicate birthday document.
+The catalogue in `src/data/seed/content.ts` contains a small initial library for the existing collections: two personal memory drafts plus three empty memory templates, twelve daily discoveries, twenty reflection questions, five letter drafts, two timeline drafts, three hidden discoveries, three fiction chapters, and five science articles. The Time Machine already displays an editable recurring October 13 marker from its existing site settings, so the seed does not create a duplicate birthday document.
 
 Private journal entries, private question answers, personal audio recordings, and chat messages are intentionally not seeded. Personal memories and letters remain drafts for admin review. The birthday timeline marker only uses October 13 and has no year.
 
