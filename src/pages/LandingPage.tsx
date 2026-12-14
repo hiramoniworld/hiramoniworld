@@ -1,4 +1,5 @@
 import React from 'react';
+import cosmosHero from '../assets/images/hira_cosmos_hero_1795638126660.jpg';
 import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useNavigate } from 'react-router-dom';
@@ -47,7 +48,7 @@ export const LandingPage: React.FC = () => {
         {/* Background Artwork with measured scrim */}
         <div className="absolute inset-0 z-0">
           <ResilientImage
-            src="/src/assets/images/hira_cosmos_hero_1795638126660.jpg"
+            src={cosmosHero}
             alt="HIRA cosmic astrolabe and deep space nebula"
             className="w-full h-full object-cover opacity-45"
           />
