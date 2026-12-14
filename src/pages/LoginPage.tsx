@@ -88,8 +88,17 @@ export const LoginPage: React.FC = () => {
         </div>
 
         {authError ? (
-          <div role="alert" className="border border-rose-500/40 bg-rose-500/10 rounded-lg p-3 text-xs text-rose-200">
-            {authError}
+          <div role="alert" className="border border-rose-500/40 bg-rose-500/10 rounded-lg p-3 text-xs text-rose-200 space-y-2">
+            <p>{authError}</p>
+            <a
+              href="https://console.firebase.google.com/project/gen-lang-client-0067104664/authentication/providers"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex underline underline-offset-2 text-amber-200 hover:text-amber-100"
+            >
+              Open Firebase sign-in providers
+            </a>
+            <p className="text-rose-100/80">Or use the Google sign-in button below while Email Link is being enabled.</p>
           </div>
         ) : null}
 
