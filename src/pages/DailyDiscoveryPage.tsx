@@ -10,12 +10,12 @@ import { getTodayDhakaKey } from '../utils/dhakaTime';
 import { pickText } from '../utils/i18n';
 
 function estimateReadingMinutes(text: string): number {
-  const words = text.trim().split(/\\s+/u).filter(Boolean).length;
+  const words = text.trim().split(/\s+/u).filter(Boolean).length;
   return Math.max(1, Math.ceil(words / 150));
 }
 
 function makeExcerpt(text: string, maxWords = 22): string {
-  const words = text.trim().split(/\\s+/u).filter(Boolean);
+  const words = text.trim().split(/\s+/u).filter(Boolean);
   return words.length > maxWords ? `${words.slice(0, maxWords).join(' ')}…` : words.join(' ');
 }
 
