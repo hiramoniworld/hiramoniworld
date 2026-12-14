@@ -9,6 +9,11 @@ import { listScienceArticles, markScienceArticleRead } from '../services/firesto
 import type { EpistemicLevel, ScienceArticleItem } from '../types/hira';
 import { pickText } from '../utils/i18n';
 
+function estimateReadingMinutes(text?: string): number {
+  const words = (text || '').trim().split(/\\s+/u).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 150));
+}
+
 const EPISTEMIC_LABELS: Record<EpistemicLevel, { bn: string; en: string; tone: string }> = {
   fact: {
     bn: 'প্রতিষ্ঠিত বৈজ্ঞানিক তথ্য',
@@ -236,6 +241,12 @@ export const ScienceLaboratoryPage: React.FC = () => {
                         </span>
                         <span aria-hidden="true">·</span>
                         <span className="text-slate-400">{selected.topic}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-slate-500">
+                          {isBn
+                            ? `প্রায় ${estimateReadingMinutes(pickText(language, selected.bodyBn, selected.body))} মিনিট পড়া`
+                            : `${estimateReadingMinutes(pickText(language, selected.bodyBn, selected.body))} min read`}
+                        </span>
                       </div>
 
                       <h2 className="font-editorial text-3xl sm:text-4xl text-slate-50">
