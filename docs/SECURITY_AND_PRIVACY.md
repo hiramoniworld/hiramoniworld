@@ -20,6 +20,6 @@
 ## 4. Remaining Manual Configuration Checklist
 - [ ] Enable **Email/Password** in Firebase Console → Authentication → Sign-in method.
 - [ ] Create Hira's account and Admin's account in Firebase Authentication → Users.
-- [ ] Deploy `storage.rules` and `firestore.indexes.json` to your Firebase project (`firebase deploy --only storage,firestore:indexes`).
+- [ ] After reviewing the stricter owner-only Question Room rules, deploy Firestore rules, Storage rules, and indexes to your Firebase project (`firebase deploy --only firestore:rules,storage,firestore:indexes`).
 - [ ] Set `ADMIN_EMAIL`, `ADMIN_UID`, `HIRA_EMAIL`, `HIRA_UID`, and `FIREBASE_SERVICE_ACCOUNT_JSON` in Vercel / `.env` before sharing publicly.
 - [ ] Review `firestore.rules` before broad production use.
