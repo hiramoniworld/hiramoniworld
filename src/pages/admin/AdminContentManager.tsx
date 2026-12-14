@@ -1105,6 +1105,12 @@ export const AdminContentManager: React.FC<Props> = ({ module, onDataChanged }) 
                       >
                         {item.status}
                       </span>
+                      {item.id.startsWith('seed_') ? (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="text-sky-300">Seeded</span>
+                        </>
+                      ) : null}
                       {item.status === 'scheduled' && schedAt ? (
                         <>
                           <span aria-hidden="true">·</span>
