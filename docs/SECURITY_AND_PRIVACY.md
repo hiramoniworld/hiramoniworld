@@ -29,4 +29,4 @@
 - The HIRA login page uses Firebase email-link sign-in (no password field). Enable **Email/Password → Email link (passwordless)** in Firebase Authentication and add the production and preview Vercel domains to Authorized domains before testing.
 - Google sign-in remains available as an alternative for the authorized HIRA account.
 - Admin sign-in remains separate and still requires the Admin account plus server-side authorization at `/api/admin/verify`.
-- Client authorization and Firestore/Storage rules are restricted to the configured HIRA identity and authorized Admin identities; signing in with an arbitrary email does not grant access.
+- Client authorization and Firestore/Storage rules are restricted to the configured HIRA identity and the bootstrap Admin identity; Firestore also supports explicitly provisioned Admin records. Signing in with an arbitrary email does not grant access.
