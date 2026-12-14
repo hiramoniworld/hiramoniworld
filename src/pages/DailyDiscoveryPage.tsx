@@ -9,6 +9,16 @@ import type { DailyDiscoveryItem } from '../types/hira';
 import { getTodayDhakaKey } from '../utils/dhakaTime';
 import { pickText } from '../utils/i18n';
 
+function estimateReadingMinutes(text: string): number {
+  const words = text.trim().split(/\\s+/u).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 150));
+}
+
+function makeExcerpt(text: string, maxWords = 22): string {
+  const words = text.trim().split(/\\s+/u).filter(Boolean);
+  return words.length > maxWords ? `${words.slice(0, maxWords).join(' ')}…` : words.join(' ');
+}
+
 export const DailyDiscoveryPage: React.FC = () => {
   const { role, language } = useAuth();
   const isBn = language === 'bn';
@@ -121,6 +131,8 @@ export const DailyDiscoveryPage: React.FC = () => {
                     <span className="text-amber-200 tabular-nums">{activeItem.dateKey}</span>
                     <span aria-hidden="true">·</span>
                     <span>{activeItem.type.replace('_', ' ')}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{isBn ? `প্রায় ${estimateReadingMinutes(pickText(language, activeItem.contentBn, activeItem.content))} মিনিট` : `${estimateReadingMinutes(pickText(language, activeItem.contentBn, activeItem.content))} min read`}</span>
                     {activeItem.dateKey === todayKey ? (
                       <>
                         <span aria-hidden="true">·</span>
@@ -176,6 +188,9 @@ export const DailyDiscoveryPage: React.FC = () => {
                     </div>
                     <p className="mt-1 font-medium text-sm truncate">
                       {pickText(language, item.titleBn, item.title)}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-500 line-clamp-2">
+                      {makeExcerpt(pickText(language, item.contentBn, item.content), 16)}
                     </p>
                   </button>
                 );
