@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import storyCover from '../assets/images/hira_story_cover_1795638127414.jpg';
 import { BookOpen, ChevronLeft, ChevronRight } from 'lucide-react';
 import { EmptyUniverseState } from '../components/EmptyUniverseState';
 import { ResilientImage } from '../components/ResilientMedia';
@@ -77,7 +78,7 @@ export const UnfinishedStoryPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center max-w-4xl mx-auto">
           <div className="md:col-span-5 aspect-[3/4] rounded-xl overflow-hidden border border-slate-800">
             <ResilientImage
-              src="/src/assets/images/hira_story_cover_1795638127414.jpg"
+              src={storyCover}
               alt="Minimalist starry observatory book cover"
             />
           </div>
@@ -100,7 +101,7 @@ export const UnfinishedStoryPage: React.FC = () => {
               <ResilientImage
                 src={
                   activeChapter?.coverUrl ||
-                  '/src/assets/images/hira_story_cover_1795638127414.jpg'
+                  storyCover
                 }
                 alt={activeChapter?.storyTitle || 'Unfinished Story Cover'}
               />
