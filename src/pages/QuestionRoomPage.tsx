@@ -119,7 +119,7 @@ export const QuestionRoomPage: React.FC = () => {
         title={isBn ? 'প্রশ্নের ঘর' : 'Question Room'}
         subtitle={
           isBn
-            ? 'ভাবনার কিছু প্রশ্ন। তুমি চাইলে উত্তর লিখতে পারো—তা শুধু তোর নিজের অ্যাকাউন্টেই থাকবে। Admin-ও এগুলো দেখতে পারবে না।'
+            ? 'ভাবনার কিছু প্রশ্ন। তুই চাইলে উত্তর লিখতে পারিস—উত্তরগুলো শুধু তোর অ্যাকাউন্টেই থাকবে; Admin-ও দেখতে পারবে না।'
             : 'Quiet questions for reflection. Your answers are private and visible only to your own account.'
         }
       />
