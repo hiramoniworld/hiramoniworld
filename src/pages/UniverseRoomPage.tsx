@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { RoomWebGLBackdrop } from '../components/RoomWebGLBackdrop';
 import { SECTION_DIRECTORY } from '../utils/i18n';
 import './UniverseRoomPage.css';
 
@@ -223,6 +224,7 @@ export const UniverseRoomPage: React.FC = () => {
       <section className="room-stage" aria-label={isBn ? 'ইন্টারঅ্যাকটিভ 3D মহাকাশঘর' : 'Interactive 3D universe room'} onClick={handleFloorClick}>
         <div className="room-nebula-backdrop" />
         <div className="room-window-glow" />
+        <RoomWebGLBackdrop reducedMotion={reducedMotion} />
         <div className="room-back-wall">
           <div className="room-window-frame">
             <div className="room-window-stars" />
