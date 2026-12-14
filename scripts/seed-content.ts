@@ -1,10 +1,13 @@
-import { applicationDefault, cert, getApps, initializeApp } from 'firebase-admin/app';
+import 'dotenv/config';
+import { applicationDefault, cert, getApps, initializeApp, type ServiceAccount } from 'firebase-admin/app';
 import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { seedCollections } from '../src/data/seed/content.js';
+import { seedCollections } from '../src/data/seed/content.ts';
 
 type AppletConfig = { projectId?: string; firestoreDatabaseId?: string };
+
+const SEED_VERSION = 'hira-initial-content-v1';
 
 function loadAppletConfig(): AppletConfig {
   try {
@@ -24,7 +27,7 @@ function initializeFirebase() {
   if (getApps().length) return getApps()[0];
   const raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
   if (raw) {
-    const credentials = JSON.parse(raw) as { project_id?: string };
+    const credentials = JSON.parse(raw) as ServiceAccount;
     return initializeApp({ credential: cert(credentials), projectId: credentials.project_id || projectId });
   }
   return initializeApp({ credential: applicationDefault(), projectId });
@@ -53,6 +56,8 @@ async function main() {
 
   let planned = 0;
   let skipped = 0;
+  const versionRef = db.collection('_systemSeedMetadata').doc(SEED_VERSION);
+  const versionSnapshot = await versionRef.get();
   const operations: Array<{ collection: string; id: string; data: Record<string, unknown> }> = [];
 
   for (const group of seedCollections) {
@@ -76,6 +81,8 @@ async function main() {
   }
 
   planned = operations.length;
+  console.log(`Seed version: ${SEED_VERSION}`);
+  console.log(versionSnapshot.exists ? 'Version marker exists; missing records will still be reconciled safely.' : 'Version marker not found; this is the first recorded run.');
   console.log(`Seed preview: ${planned} new records, ${skipped} existing records skipped.`);
   if (dryRun) {
     console.log('Dry run only. No Firestore writes were made.');
@@ -93,6 +100,18 @@ async function main() {
       });
     }
     await batch.commit();
+  }
+
+  if (!versionSnapshot.exists) {
+    try {
+      await versionRef.create({
+        version: SEED_VERSION,
+        recordsCreatedOnFirstRun: planned,
+        createdAt: FieldValue.serverTimestamp(),
+      });
+    } catch (error) {
+      console.warn('Seed version marker was concurrently created; content records remain protected by deterministic IDs.', error);
+    }
   }
 
   console.log(`Seed complete: created ${planned} records; skipped ${skipped} existing records.`);
