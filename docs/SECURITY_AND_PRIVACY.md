@@ -23,3 +23,10 @@
 - [ ] After reviewing the stricter owner-only Question Room rules, deploy Firestore rules, Storage rules, and indexes to your Firebase project (`firebase deploy --only firestore:rules,storage,firestore:indexes`).
 - [ ] Set `ADMIN_EMAIL`, `ADMIN_UID`, `HIRA_EMAIL`, `HIRA_UID`, and `FIREBASE_SERVICE_ACCOUNT_JSON` in Vercel / `.env` before sharing publicly.
 - [ ] Review `firestore.rules` before broad production use.
+
+## Passwordless HIRA Sign-in
+
+- The HIRA login page uses Firebase email-link sign-in (no password field). Enable **Email/Password → Email link (passwordless)** in Firebase Authentication and add the production and preview Vercel domains to Authorized domains before testing.
+- Google sign-in remains available as an alternative for the authorized HIRA account.
+- Admin sign-in remains separate and still requires the Admin account plus server-side authorization at `/api/admin/verify`.
+- Client authorization and Firestore/Storage rules are restricted to the configured HIRA identity and authorized Admin identities; signing in with an arbitrary email does not grant access.
