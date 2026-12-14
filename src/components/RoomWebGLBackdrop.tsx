@@ -20,7 +20,7 @@ const VERTEX_SHADER = [
   '  v_color = a_tintSize.rgb;',
   '  v_alpha = clamp(perspective * 0.8, 0.18, 0.9);',
   '}'
-].join('\\n');
+].join('\n');
 
 const FRAGMENT_SHADER = [
   'precision mediump float;',
@@ -35,7 +35,7 @@ const FRAGMENT_SHADER = [
   '  float alpha = (glow * 0.34 + core * 0.64) * edge * v_alpha;',
   '  gl_FragColor = vec4(v_color * (0.58 + core * 1.35), alpha);',
   '}'
-].join('\\n');
+].join('\n');
 
 function compileShader(gl: WebGLRenderingContext, type: number, source: string) {
   const shader = gl.createShader(type);
