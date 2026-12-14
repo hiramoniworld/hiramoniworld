@@ -11,6 +11,29 @@ export type SeedCollection = {
 const published = 'published' as const;
 const draft = 'draft' as const;
 
+const questionTranslationsEn = [
+  "When does a memory become most valuable to someone?",
+  "Are understanding someone and accepting someone the same thing?",
+  "Can silence sometimes reveal more than words?",
+  "Do people change with time, or do they learn to recognize new sides of themselves?",
+  "What does a peaceful day look like to you?",
+  "Is it really necessary to find an answer to every question?",
+  "If you could experience a memory again, what kind of moment would you choose?",
+  "Are actions more important than words when trying to understand someone?",
+  "How does thinking about the future affect the way we live in the present?",
+  "Are spending time alone and feeling lonely two different things?",
+  "Can a place become special because of a single moment?",
+  "Do we remember the memory itself, or the feeling connected to it?",
+  "What is the most beautiful part of learning something new?",
+  "What gives a person the greatest sense of freedom in life?",
+  "Which matters more to people: time or attention?",
+  "Can something feel beautiful even when we do not fully understand it?",
+  "Can a good question sometimes be more valuable than an answer?",
+  "What do people most often misunderstand about themselves?",
+  "Would you want to remember everything, or is it also necessary to forget some things?",
+  "What is the most important quality of a meaningful life to you?",
+];
+
 export const seedCollections: SeedCollection[] = [
   {
     collection: 'memories',
@@ -62,7 +85,7 @@ export const seedCollections: SeedCollection[] = [
       'মানুষ নিজের সম্পর্কে সবচেয়ে বেশি কী ভুল বোঝে?',
       'তুমি কি সবকিছু মনে রাখতে চাইবে, নাকি কিছু ভুলে যাওয়াও প্রয়োজন?',
       'তোমার কাছে অর্থপূর্ণ জীবনের সবচেয়ে গুরুত্বপূর্ণ বৈশিষ্ট্য কী?',
-    ].map((questionBn, i) => ({ id: 'seed_question_'+String(i+1).padStart(2,'0'), data: { category: ['স্মৃতি','সম্পর্ক ও বোঝাপড়া','নীরবতা','নিজেকে জানা','দৈনন্দিন জীবন'][i%5], questionEn: 'A quiet question for reflection', questionBn, contextNote: 'কোনো সঠিক বা ভুল উত্তর নেই। ইচ্ছে হলে নিজের মতো করে ভাবতে পারো।', isDaily: i===0, status: published } })),
+    ].map((questionBn, i) => ({ id: 'seed_question_'+String(i+1).padStart(2,'0'), data: { category: ['স্মৃতি','সম্পর্ক ও বোঝাপড়া','নীরবতা','নিজেকে জানা','দৈনন্দিন জীবন'][i%5], questionEn: questionTranslationsEn[i], questionBn, contextNote: 'কোনো সঠিক বা ভুল উত্তর নেই। ইচ্ছে হলে নিজের মতো করে ভাবতে পারো।', isDaily: i===0, status: published } })),
   },
   {
     collection: 'letters',
