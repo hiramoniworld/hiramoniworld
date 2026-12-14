@@ -194,6 +194,17 @@ export const UniverseRoomPage: React.FC = () => {
     walkTo({ x, y });
   };
 
+  const nearbyChamberId = chambers.reduce<string | null>((nearest, chamber) => {
+    const originalIndex = SECTION_DIRECTORY.findIndex((item) => item.id === chamber.id);
+    const spot = ROOM_SPOTS[originalIndex] || ROOM_SPOTS[0];
+    const distance = Math.hypot(girlPosition.x - spot.x, girlPosition.y - spot.y);
+    if (distance > 13) return nearest;
+    if (!nearest) return chamber.id;
+    const nearestIndex = SECTION_DIRECTORY.findIndex((item) => item.id === nearest);
+    const nearestSpot = ROOM_SPOTS[nearestIndex] || ROOM_SPOTS[0];
+    const nearestDistance = Math.hypot(girlPosition.x - nearestSpot.x, girlPosition.y - nearestSpot.y);
+    return distance < nearestDistance ? chamber.id : nearest;
+  }, null);
   const nextMilestone = [3, 6, 9].find((milestone) => steps < milestone);
   const discoveredCount = BONUS_ITEMS.filter((item) => steps >= (item.unlockAt || 0)).length;
 
@@ -286,21 +297,15 @@ export const UniverseRoomPage: React.FC = () => {
             const originalIndex = SECTION_DIRECTORY.findIndex((item) => item.id === chamber.id);
             const spot = ROOM_SPOTS[originalIndex] || ROOM_SPOTS[0];
             const Icon = CHAMBER_ICONS[chamber.id] || Compass;
-            const active = hoveredChamber === chamber.id;
+            const active = hoveredChamber === chamber.id || nearbyChamberId === chamber.id;
             return (
               <button
                 key={chamber.id}
                 type="button"
                 className={'room-portal' + (active ? ' is-nearby' : '')}
                 style={{ left: spot.x + '%', top: spot.y + '%' }}
-                onMouseEnter={() => {
-                  setHoveredChamber(chamber.id);
-                  setGirlPosition({ x: spot.x, y: Math.min(86, spot.y + 14) });
-                }}
-                onFocus={() => {
-                  setHoveredChamber(chamber.id);
-                  setGirlPosition({ x: spot.x, y: Math.min(86, spot.y + 14) });
-                }}
+                onMouseEnter={() => setHoveredChamber(chamber.id)}
+                onFocus={() => setHoveredChamber(chamber.id)}
                 onMouseLeave={() => setHoveredChamber(null)}
                 onClick={(event) => {
                   event.stopPropagation();
@@ -380,6 +385,11 @@ export const UniverseRoomPage: React.FC = () => {
           </div>
         </div>
 
+        {nearbyChamberId ? (
+          <div className="room-nearby-prompt">
+            {isBn ? 'কাছের দরজাটি আলোকিত হয়েছে · ক্লিক করো' : 'Nearby portal illuminated · click to open'}
+          </div>
+        ) : null}
         <div className="room-stage-hint">
           {isBn ? 'WASD / Arrow Keys · অথবা ঘরের মেঝেতে ট্যাপ করো' : 'WASD / Arrow Keys · or tap the room floor'}
         </div>
