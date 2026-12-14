@@ -73,7 +73,6 @@ export const seedCollections: SeedCollection[] = [
     records: [
       { id: 'seed_timeline_class_seven', data: { era: 'past', dateLabel: 'Class seven · exact date unknown', title: 'The Beginning of an Acquaintance', titleBn: 'পরিচয়ের শুরুর অধ্যায়', description: 'The class-seven period and the carrom-board days are part of the beginning. The exact date and details have intentionally been left unspecified.', descriptionBn: 'ক্লাস সেভেনের সময় আর ক্যারম বোর্ডের দিনগুলো পরিচয়ের শুরুর সঙ্গে জড়িয়ে আছে। নির্দিষ্ট তারিখ ও বিস্তারিত তথ্য জানা নেই, তাই সেগুলো যোগ করা হয়নি।', entryType: 'origin', sortOrder: 1, status: draft } },
       { id: 'seed_timeline_years', data: { era: 'present', dateLabel: 'Approximately eight years · exact dates unknown', title: 'A Connection Across the Years', titleBn: 'সময়ের পথ ধরে', description: 'An approximately eight-year acquaintance. No specific milestones have been assumed.', descriptionBn: 'প্রায় আট বছরের চেনাজানা। এর বাইরে কোনো নির্দিষ্ট ঘটনা বা মাইলফলক ধরে নেওয়া হয়নি।', entryType: 'milestone', sortOrder: 2, status: draft } },
-      { id: 'seed_timeline_birthday', data: { era: 'present', dateLabel: 'October 13 · year not specified', title: 'Hira’s Birthday', titleBn: 'হীরার জন্মদিন', description: 'A recurring annual marker on October 13. The birth year is intentionally not stored here.', descriptionBn: 'প্রতি বছর ১৩ অক্টোবরের একটি পুনরাবৃত্ত দিন। জন্মসাল এখানে যোগ করা হয়নি।', entryType: 'birthday', isRecurringBirthday: true, sortOrder: 3, status: published } },
     ],
   },
   {
