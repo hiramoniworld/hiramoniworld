@@ -14,7 +14,7 @@
 - No `/admin` UI view or `/api/*` endpoint accesses `privateJournal`.
 
 ## 3. Question Room & Communication Privacy
-- `privateQuestionResponses` is restricted to `ownerId == request.auth.uid`; Admin can read a response **only** when Hira explicitly sets `isSharedWithAdmin == true`.
+- `privateQuestionResponses` is owner-only: both reads and writes require `ownerId == request.auth.uid`. Admin accounts and admin tokens have no read exception. The legacy `isSharedWithAdmin` field remains only for schema compatibility and is forced to `false` on saves; the Admin Panel has no response viewer or response-fetch service.
 - Private Messages has no AI auto-responder, no fake online indicators, and no simulated typing indicators.
 
 ## 4. Remaining Manual Configuration Checklist
