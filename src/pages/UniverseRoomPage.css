@@ -618,3 +618,39 @@
   .room-portal-ring, .room-girl svg, .room-fog-layer { animation: none !important; }
   .room-portal, .room-girl, .room-enter-button, .room-progress-track i { transition: none !important; }
 }
+
+
+/* Reveal chamber labels when the explorer approaches a portal. */
+.room-portal-label,
+.room-portal-action {
+  opacity: 0;
+  transition: opacity .22s ease, color .22s ease;
+}
+.room-portal:hover .room-portal-label,
+.room-portal:hover .room-portal-action,
+.room-portal:focus-visible .room-portal-label,
+.room-portal:focus-visible .room-portal-action,
+.room-portal.is-nearby .room-portal-label,
+.room-portal.is-nearby .room-portal-action {
+  opacity: 1;
+}
+.room-nearby-prompt {
+  position: absolute;
+  z-index: 25;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 180px);
+  padding: 8px 13px;
+  border: 1px solid rgba(255, 224, 168, .42);
+  border-radius: 999px;
+  color: #ffe8b8;
+  background: rgba(25, 22, 49, .82);
+  box-shadow: 0 0 25px rgba(255, 215, 147, .15);
+  font: 9px var(--font-mono);
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+@media (max-width: 760px) {
+  .room-nearby-prompt { bottom: 76px; max-width: calc(100% - 140px); font-size: 7px; }
+}
