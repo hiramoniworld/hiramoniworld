@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useNavigate } from 'react-router-dom';
 import { ResilientImage } from '../components/ResilientMedia';
+import { OrbitalHero } from '../components/OrbitalHero';
 import { useAuth } from '../context/AuthContext';
 import { UI_COPY } from '../utils/i18n';
 
@@ -55,6 +56,8 @@ export const LandingPage: React.FC = () => {
             className="absolute inset-0 bg-gradient-to-b from-[#060810]/70 via-[#060810]/55 to-[#060810]"
           />
         </div>
+
+        <OrbitalHero />
 
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 14 }}
