@@ -10,7 +10,7 @@ import type { EpistemicLevel, ScienceArticleItem } from '../types/hira';
 import { pickText } from '../utils/i18n';
 
 function estimateReadingMinutes(text?: string): number {
-  const words = (text || '').trim().split(/\\s+/u).filter(Boolean).length;
+  const words = (text || '').trim().split(/\s+/u).filter(Boolean).length;
   return Math.max(1, Math.ceil(words / 150));
 }
 
