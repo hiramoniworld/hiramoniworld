@@ -324,26 +324,12 @@ export async function listMyQuestionResponses(ownerId: string): Promise<PrivateQ
   }
 }
 
-export async function listSharedQuestionResponsesForAdmin(): Promise<PrivateQuestionResponse[]> {
-  try {
-    const q = query(
-      collection(db, 'privateQuestionResponses'),
-      where('isSharedWithAdmin', '==', true)
-    );
-    const snap = await getDocs(q);
-    return snap.docs.map((d) => ({ id: d.id, ...d.data() }) as PrivateQuestionResponse);
-  } catch (err) {
-    handleFirestoreError(err, OperationType.LIST, 'privateQuestionResponses');
-  }
-}
-
 export async function savePrivateQuestionResponse(
   existingId: string | null,
   ownerId: string,
   questionId: string,
   responseText: string,
-  isSaved: boolean,
-  isSharedWithAdmin: boolean
+  isSaved: boolean
 ): Promise<string> {
   const path = existingId
     ? `privateQuestionResponses/${existingId}`
@@ -353,7 +339,7 @@ export async function savePrivateQuestionResponse(
       await updateDoc(doc(db, 'privateQuestionResponses', existingId), {
         responseText: responseText.slice(0, 10000),
         isSaved,
-        isSharedWithAdmin,
+        isSharedWithAdmin: false,
         updatedAt: serverTimestamp(),
       });
       return existingId;
@@ -363,7 +349,7 @@ export async function savePrivateQuestionResponse(
       ownerId,
       responseText: responseText.slice(0, 10000),
       isSaved,
-      isSharedWithAdmin,
+      isSharedWithAdmin: false,
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
     });

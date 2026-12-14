@@ -1,7 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Lock, MailCheck } from 'lucide-react';
+import { ArrowRight, Mail, MailCheck, ShieldCheck } from 'lucide-react';
+import { isSignInWithEmailLink } from 'firebase/auth';
 import { useNavigate } from 'react-router-dom';
+import { auth } from '../firebase/config';
 import { useAuth } from '../context/AuthContext';
+
+const EMAIL_STORAGE_KEY = 'hira.emailForSignIn';
 
 export const LoginPage: React.FC = () => {
   const {
@@ -9,16 +13,19 @@ export const LoginPage: React.FC = () => {
     isAuthorized,
     language,
     authError,
-    signInEmail,
-    resendVerification,
+    signInEmailLink,
+    signInGoogle,
     clearAuthError,
   } = useAuth();
   const navigate = useNavigate();
-
-  const [email, setEmail] = useState('hiramoniworld@gmail.com');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState(() => {
+    if (typeof window === 'undefined') return 'hiramoniworld@gmail.com';
+    return window.localStorage.getItem(EMAIL_STORAGE_KEY) || 'hiramoniworld@gmail.com';
+  });
   const [submitting, setSubmitting] = useState(false);
-  const [verificationSent, setVerificationSent] = useState(false);
+  const [linkSent, setLinkSent] = useState(false);
+  const [googleSubmitting, setGoogleSubmitting] = useState(false);
+  const [isEmailLinkReturn] = useState(() => isSignInWithEmailLink(auth, window.location.href));
 
   useEffect(() => {
     if (user && isAuthorized) {
@@ -26,80 +33,84 @@ export const LoginPage: React.FC = () => {
     }
   }, [user, isAuthorized, navigate]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  useEffect(() => {
+    const storedEmail = window.localStorage.getItem(EMAIL_STORAGE_KEY);
+    if (storedEmail) setEmail(storedEmail);
+    if (isEmailLinkReturn && storedEmail) {
+      setSubmitting(true);
+      void signInEmailLink(storedEmail).catch(() => undefined).finally(() => setSubmitting(false));
+    }
+  }, []);
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
     clearAuthError();
     setSubmitting(true);
     try {
-      await signInEmail(email, password);
+      await signInEmailLink(email);
+      if (!isEmailLinkReturn) setLinkSent(true);
     } catch {
-      // Handled by AuthContext
+      // The AuthContext displays the actionable error.
     } finally {
       setSubmitting(false);
     }
   };
 
-  const handleResend = async () => {
-    await resendVerification();
-    setVerificationSent(true);
+  const handleGoogle = async () => {
+    clearAuthError();
+    setGoogleSubmitting(true);
+    try {
+      await signInGoogle();
+    } catch {
+      // The AuthContext displays the actionable error.
+    } finally {
+      setGoogleSubmitting(false);
+    }
   };
+
+  const isBn = language === 'bn';
 
   return (
     <div className="max-w-md mx-auto px-4 py-8 sm:py-12">
-      <div className="border border-slate-800 bg-[#0C1120]/90 rounded-xl p-6 sm:p-7 space-y-5">
-        <div className="space-y-1.5 text-center">
-          <div className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-amber-300/30 bg-amber-300/10 text-amber-200 mb-1">
-            <Lock className="w-4 h-4" aria-hidden="true" />
+      <div className="border border-slate-800 bg-[#0C1120]/95 rounded-2xl p-6 sm:p-7 space-y-5 shadow-[0_25px_80px_rgba(0,0,0,0.3)]">
+        <div className="space-y-2 text-center">
+          <div className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-amber-300/35 bg-amber-300/10 text-amber-200 mb-1">
+            <Mail className="w-4 h-4" aria-hidden="true" />
           </div>
           <h1 className="font-editorial text-3xl text-slate-50">
-            {language === 'bn' ? 'HIRA-তে প্রবেশ' : 'Enter HIRA'}
+            {isBn ? 'HIRA-তে প্রবেশ' : 'Enter HIRA'}
           </h1>
           <p className="text-xs text-slate-400 leading-relaxed">
-            {language === 'bn'
-              ? 'এই ব্যক্তিগত মহাবিশ্বটি কেবল অনুমোদিত অ্যাকাউন্টের জন্য। কোনো নতুন অ্যাকাউন্ট খোলা যায় না।'
-              : 'This private universe is restricted to authorized accounts. Public registration is disabled.'}
+            {isBn
+              ? 'এখন পাসওয়ার্ড লাগবে না। অনুমোদিত ইমেইলে একটি নিরাপদ sign-in link পাঠানো হবে।'
+              : 'No password needed here. A secure sign-in link will be sent to the authorized email address.'}
           </p>
         </div>
 
-        {user && !isAuthorized ? (
-          <div className="border border-amber-400/30 bg-amber-400/10 rounded-lg p-4 space-y-3 text-sm text-amber-100">
-            <div className="flex items-start gap-2.5">
-              <MailCheck className="w-4 h-4 mt-0.5 shrink-0 text-amber-300" aria-hidden="true" />
-              <p className="leading-relaxed">
-                {language === 'bn'
-                  ? 'নিরাপত্তার জন্য তোমার ইমেইল যাচাই করা প্রয়োজন। যাচাই সম্পন্ন হলে পৃষ্ঠাটি রিফ্রেশ করো।'
-                  : 'Please verify your email address before entering. Once verified, refresh this page.'}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => void handleResend()}
-              className="w-full py-2 text-xs font-medium rounded-lg border border-amber-300/40 text-amber-200 hover:bg-amber-300/15 transition-colors"
-            >
-              {verificationSent
-                ? language === 'bn'
-                  ? 'যাচাই লিংক পাঠানো হয়েছে'
-                  : 'Verification email sent'
-                : language === 'bn'
-                ? 'পুনরায় যাচাই ইমেইল পাঠাও'
-                : 'Resend verification email'}
-            </button>
-          </div>
-        ) : null}
-
         {authError ? (
-          <div
-            role="alert"
-            className="border border-rose-500/40 bg-rose-500/10 rounded-lg p-3 text-xs text-rose-200"
-          >
+          <div role="alert" className="border border-rose-500/40 bg-rose-500/10 rounded-lg p-3 text-xs text-rose-200">
             {authError}
           </div>
         ) : null}
 
-        <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
+        {linkSent ? (
+          <div className="border border-emerald-400/30 bg-emerald-400/10 rounded-xl p-4 space-y-2 text-sm text-emerald-100">
+            <div className="flex items-center gap-2 font-medium">
+              <MailCheck className="w-4 h-4" />
+              {isBn ? 'ইমেইল পাঠানো হয়েছে' : 'Sign-in link sent'}
+            </div>
+            <p className="text-xs leading-relaxed text-emerald-100/80">
+              {isBn
+                ? email + ' ঠিকানার inbox খুলে link-এ ক্লিক করো। একই browser-এ link খুললে স্বয়ংক্রিয়ভাবে প্রবেশ হবে।'
+                : 'Open the inbox for ' + email + ' and click the link. Opening it in this browser will finish sign-in automatically.'}
+            </p>
+          </div>
+        ) : null}
+
+        <form onSubmit={(event) => void handleSubmit(event)} className="space-y-4">
           <div className="space-y-1.5">
             <label htmlFor="login-email" className="block text-xs text-slate-300">
-              {language === 'bn' ? 'ইমেইল' : 'Email'}
+              {isBn ? 'অনুমোদিত ইমেইল' : 'Authorized email'}
             </label>
             <input
               id="login-email"
@@ -107,44 +118,51 @@ export const LoginPage: React.FC = () => {
               required
               autoComplete="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#060810] border border-slate-700 text-sm text-slate-100 placeholder:text-slate-500 focus:border-amber-300 outline-none"
+              onChange={(event) => setEmail(event.target.value)}
+              className="w-full px-3.5 py-3 rounded-lg bg-[#060810] border border-slate-700 text-sm text-slate-100 placeholder:text-slate-500 focus:border-amber-300 outline-none"
               placeholder="name@example.com"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor="login-password" className="block text-xs text-slate-300">
-              {language === 'bn' ? 'পাসওয়ার্ড' : 'Password'}
-            </label>
-            <input
-              id="login-password"
-              type="password"
-              required
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#060810] border border-slate-700 text-sm text-slate-100 placeholder:text-slate-500 focus:border-amber-300 outline-none"
-              placeholder="••••••••"
             />
           </div>
 
           <button
             type="submit"
-            disabled={submitting}
-            className="w-full py-2.5 rounded-lg bg-amber-300 text-slate-950 font-medium text-sm hover:bg-amber-200 disabled:opacity-50 transition-colors"
+            disabled={submitting || !email.trim()}
+            className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-amber-300 text-slate-950 font-semibold text-sm hover:bg-amber-200 disabled:opacity-50 transition-colors"
           >
             {submitting
-              ? language === 'bn'
-                ? 'যাচাই হচ্ছে…'
-                : 'Entering…'
-              : 'Enter'}
+              ? (isBn ? 'যাচাই হচ্ছে…' : 'Verifying…')
+              : isEmailLinkReturn
+              ? (isBn ? 'প্রবেশ সম্পন্ন করো' : 'Finish sign-in')
+              : (isBn ? 'পাসওয়ার্ড ছাড়া প্রবেশের link পাঠাও' : 'Send passwordless sign-in link')}
+            {!submitting ? <ArrowRight className="w-4 h-4" aria-hidden="true" /> : null}
           </button>
         </form>
 
-        <p className="text-center font-mono text-xs tracking-wider text-slate-400 pt-1">
-          only allowed hira
-        </p>
+        <div className="relative flex items-center gap-3 text-[10px] text-slate-600">
+          <span className="h-px flex-1 bg-slate-800" />
+          <span>{isBn ? 'অথবা' : 'OR'}</span>
+          <span className="h-px flex-1 bg-slate-800" />
+        </div>
+
+        <button
+          type="button"
+          onClick={() => void handleGoogle()}
+          disabled={googleSubmitting}
+          className="w-full py-3 rounded-lg border border-slate-700 bg-[#080d1b] text-sm text-slate-200 hover:border-amber-300/40 hover:bg-slate-800/50 disabled:opacity-50 transition-colors"
+        >
+          {googleSubmitting
+            ? (isBn ? 'Google-এ যাচাই হচ্ছে…' : 'Connecting to Google…')
+            : (isBn ? 'Google দিয়ে প্রবেশ করো' : 'Continue with Google')}
+        </button>
+
+        <div className="flex items-start gap-2.5 border-t border-slate-800 pt-4 text-[11px] text-slate-500 leading-relaxed">
+          <ShieldCheck className="w-4 h-4 shrink-0 text-amber-300/70 mt-0.5" />
+          <p>
+            {isBn
+              ? 'শুধু অনুমোদিত Hira account প্রবেশ করতে পারবে। Admin portal আলাদা server verification ও Admin sign-in দিয়ে সুরক্ষিত থাকবে।'
+              : 'Only the authorized Hira account can enter. The Admin Portal keeps its separate server-verified sign-in.'}
+          </p>
+        </div>
       </div>
     </div>
   );

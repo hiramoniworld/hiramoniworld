@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import letterSeal from '../assets/images/hira_letter_seal_1795638127910.jpg';
 import { Mail, MailOpen } from 'lucide-react';
 import { EmptyUniverseState } from '../components/EmptyUniverseState';
 import { ResilientImage } from '../components/ResilientMedia';
@@ -71,7 +72,7 @@ export const LetterArchivePage: React.FC = () => {
         <div className="space-y-8">
           <div className="max-w-xl mx-auto aspect-[4/3] rounded-xl overflow-hidden border border-slate-800/80">
             <ResilientImage
-              src="/src/assets/images/hira_letter_seal_1795638127910.jpg"
+              src={letterSeal}
               alt="Midnight archival letter paper with brass celestial seal"
             />
           </div>
@@ -194,7 +195,7 @@ export const LetterArchivePage: React.FC = () => {
                 <div className="border border-slate-800 bg-[#0C1120]/70 rounded-xl overflow-hidden">
                   <div className="aspect-[16/9]">
                     <ResilientImage
-                      src="/src/assets/images/hira_letter_seal_1795638127910.jpg"
+                      src={letterSeal}
                       alt="Archival letter envelope with celestial wax seal"
                     />
                   </div>

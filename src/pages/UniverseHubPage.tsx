@@ -52,7 +52,7 @@ export const UniverseHubPage: React.FC = () => {
             <Link
               key={sec.id}
               to={sec.path}
-              className="group border border-slate-800/90 bg-[#0C1120]/75 hover:bg-[#11182E]/90 hover:border-amber-300/40 rounded-xl p-6 flex flex-col justify-between gap-6 transition-colors"
+              className="group border border-slate-800/90 bg-[#0C1120]/75 hover:bg-[#11182E]/90 hover:border-amber-300/40 rounded-xl p-6 flex flex-col justify-between gap-6 transform-gpu transition-[transform,border-color,background-color,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_48px_rgba(62,72,130,0.20)] motion-reduce:transform-none"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-xs font-mono text-slate-500">

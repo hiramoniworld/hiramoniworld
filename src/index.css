@@ -53,3 +53,89 @@
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
 }
+
+
+/* Lightweight CSS 3D orbital hero; no WebGL dependency or render loop. */
+.hira-orbit-scene {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 48%;
+  width: min(82vw, 620px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  perspective: 1000px;
+  opacity: .78;
+  filter: saturate(.9);
+}
+.hira-planet {
+  position: absolute;
+  width: 29%;
+  aspect-ratio: 1;
+  left: 35.5%;
+  top: 35.5%;
+  border-radius: 50%;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  background:
+    radial-gradient(circle at 32% 25%, rgba(255,255,255,.95), transparent 4%),
+    radial-gradient(circle at 35% 30%, #d8d5ff 0%, #8491d8 20%, #344a88 48%, #142345 72%, #090e1c 100%);
+  box-shadow: inset -28px -12px 42px rgba(0,0,0,.72), inset 8px 6px 20px rgba(214,222,255,.38), 0 0 52px rgba(126,145,239,.3), 0 0 120px rgba(91,88,181,.18);
+  animation: hira-planet-drift 18s ease-in-out infinite;
+}
+.hira-planet-glow {
+  position: absolute;
+  inset: -12%;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 28% 30%, rgba(255,255,255,.45), transparent 42%);
+}
+.hira-planet-continent {
+  position: absolute;
+  inset: 12% 3%;
+  border-radius: 50%;
+  opacity: .32;
+  background: repeating-linear-gradient(118deg, transparent 0 13px, rgba(170,194,255,.34) 14px 17px, transparent 19px 30px);
+  transform: rotate(-22deg) scale(1.1);
+}
+.hira-planet-shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 28%, rgba(3,7,20,.12) 47%, rgba(1,4,13,.82) 100%);
+}
+.hira-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid rgba(191,199,255,.33);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotateX(68deg) rotateZ(-24deg);
+  box-shadow: 0 0 18px rgba(156,166,255,.08);
+}
+.outer-orbit { width: 88%; height: 37%; }
+.inner-orbit { width: 65%; height: 27%; transform: translate(-50%, -50%) rotateX(68deg) rotateZ(42deg); border-color: rgba(234,211,160,.35); }
+.halo-orbit { width: 108%; height: 54%; transform: translate(-50%, -50%) rotateX(74deg) rotateZ(-8deg); border-color: rgba(151,170,255,.14); }
+.hira-orbit-moon {
+  position: absolute;
+  width: 2.4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff, #c2c8ee 38%, #66729f 72%, #232c4b);
+  box-shadow: 0 0 18px rgba(198,207,255,.75);
+}
+.moon-one { left: 13%; top: 46%; }
+.moon-two { right: 14%; top: 32%; width: 1.4%; }
+.moon-three { right: 29%; bottom: 14%; width: 1.8%; background: radial-gradient(circle at 30% 25%, #fff4d6, #c4a978 48%, #5e4c3b); }
+@keyframes hira-planet-drift {
+  0%, 100% { transform: translate3d(0,0,0) rotate(-7deg); }
+  50% { transform: translate3d(0,-9px,12px) rotate(1deg); }
+}
+@media (max-width: 640px) {
+  .hira-orbit-scene { width: min(108vw, 480px); top: 46%; opacity: .48; }
+  .hira-planet { width: 31%; left: 34.5%; top: 34.5%; }
+  .hira-orbit { border-color: rgba(191,199,255,.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hira-planet { animation: none; }
+}

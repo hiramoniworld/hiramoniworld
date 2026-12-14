@@ -10,7 +10,6 @@ import {
   listMemories,
   listQuestions,
   listScienceArticles,
-  listSharedQuestionResponsesForAdmin,
   listStoryChapters,
   listTimelineEntries,
   saveAudioItem,
@@ -34,7 +33,6 @@ import type {
   HiddenDiscoveryItem,
   LetterItem,
   MemoryItem,
-  PrivateQuestionResponse,
   QuestionItem,
   ScienceArticleItem,
   StoryChapterItem,
@@ -67,7 +65,6 @@ interface Props {
 
 export const AdminContentManager: React.FC<Props> = ({ module, onDataChanged }) => {
   const [items, setItems] = useState<Array<Record<string, unknown> & { id: string; status: ContentStatus }>>([]);
-  const [sharedResponses, setSharedResponses] = useState<PrivateQuestionResponse[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | ContentStatus>('all');
@@ -123,11 +120,7 @@ export const AdminContentManager: React.FC<Props> = ({ module, onDataChanged }) 
       let rows: unknown[] = [];
       if (module === 'memories') rows = await listMemories(true);
       if (module === 'dailyDiscoveries') rows = await listDailyDiscoveries(true);
-      if (module === 'questions') {
-        rows = await listQuestions(true);
-        const shared = await listSharedQuestionResponsesForAdmin().catch(() => []);
-        setSharedResponses(shared);
-      }
+      if (module === 'questions') rows = await listQuestions(true);
       if (module === 'letters') rows = await listLetters(true);
       if (module === 'timelineEntries') rows = await listTimelineEntries(true);
       if (module === 'hiddenDiscoveries') rows = await listHiddenDiscoveries(true);
@@ -1112,6 +1105,12 @@ export const AdminContentManager: React.FC<Props> = ({ module, onDataChanged }) 
                       >
                         {item.status}
                       </span>
+                      {item.id.startsWith('seed_') ? (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="text-sky-300">Seeded</span>
+                        </>
+                      ) : null}
                       {item.status === 'scheduled' && schedAt ? (
                         <>
                           <span aria-hidden="true">·</span>
@@ -1194,37 +1193,6 @@ export const AdminContentManager: React.FC<Props> = ({ module, onDataChanged }) 
           </div>
         </div>
       )}
-
-      {/* Explicitly Shared Question Responses (ONLY when Hira opted in) */}
-      {module === 'questions' ? (
-        <div className="border border-slate-800 bg-[#0C1120]/70 rounded-xl p-6 space-y-3">
-          <h4 className="font-editorial text-xl text-slate-100">
-            Explicitly Shared Responses from Hira
-          </h4>
-          <p className="text-xs text-slate-400">
-            Private Question Room responses are hidden by default. Only answers Hira explicitly marked as shared appear here.
-          </p>
-          {sharedResponses.length === 0 ? (
-            <p className="text-xs text-slate-500">No responses have been shared.</p>
-          ) : (
-            <div className="space-y-3 pt-2">
-              {sharedResponses.map((resp) => (
-                <div
-                  key={resp.id}
-                  className="p-4 rounded-lg border border-slate-800 bg-[#060810] space-y-1"
-                >
-                  <p className="text-xs font-mono text-amber-200">
-                    Question ID: {resp.questionId}
-                  </p>
-                  <p className="text-sm text-slate-200 whitespace-pre-line">
-                    {resp.responseText}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      ) : null}
 
       {/* Preview Modal */}
       {previewItem ? (

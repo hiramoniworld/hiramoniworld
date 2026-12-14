@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import scienceCosmos from '../assets/images/hira_science_cosmos_1795638128012.jpg';
 import { CheckCircle2, ExternalLink, FlaskConical } from 'lucide-react';
 import { EmptyUniverseState } from '../components/EmptyUniverseState';
 import { ResilientImage } from '../components/ResilientMedia';
@@ -7,6 +8,11 @@ import { useAuth } from '../context/AuthContext';
 import { listScienceArticles, markScienceArticleRead } from '../services/firestoreService';
 import type { EpistemicLevel, ScienceArticleItem } from '../types/hira';
 import { pickText } from '../utils/i18n';
+
+function estimateReadingMinutes(text?: string): number {
+  const words = (text || '').trim().split(/\s+/u).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 150));
+}
 
 const EPISTEMIC_LABELS: Record<EpistemicLevel, { bn: string; en: string; tone: string }> = {
   fact: {
@@ -106,7 +112,7 @@ export const ScienceLaboratoryPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center max-w-5xl mx-auto">
           <div className="md:col-span-6 aspect-[4/3] rounded-xl overflow-hidden border border-slate-800">
             <ResilientImage
-              src="/src/assets/images/hira_science_cosmos_1795638128012.jpg"
+              src={scienceCosmos}
               alt="Gravitational lensing spacetime diagram"
             />
           </div>
@@ -213,7 +219,7 @@ export const ScienceLaboratoryPage: React.FC = () => {
                     <ResilientImage
                       src={
                         selected.diagramUrl ||
-                        '/src/assets/images/hira_science_cosmos_1795638128012.jpg'
+                        scienceCosmos
                       }
                       alt={pickText(language, selected.titleBn, selected.title)}
                     />
@@ -235,6 +241,12 @@ export const ScienceLaboratoryPage: React.FC = () => {
                         </span>
                         <span aria-hidden="true">·</span>
                         <span className="text-slate-400">{selected.topic}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-slate-500">
+                          {isBn
+                            ? `প্রায় ${estimateReadingMinutes(pickText(language, selected.bodyBn, selected.body))} মিনিট পড়া`
+                            : `${estimateReadingMinutes(pickText(language, selected.bodyBn, selected.body))} min read`}
+                        </span>
                       </div>
 
                       <h2 className="font-editorial text-3xl sm:text-4xl text-slate-50">

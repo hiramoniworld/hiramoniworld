@@ -3,6 +3,9 @@ import {
   GoogleAuthProvider,
   onAuthStateChanged,
   sendEmailVerification,
+  sendSignInLinkToEmail,
+  isSignInWithEmailLink,
+  signInWithEmailLink,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut as firebaseSignOut,
@@ -18,10 +21,10 @@ const HIRA_ALLOWED_EMAIL = 'hiramoniworld@gmail.com';
 
 export function isAuthorizedUniverseUser(firebaseUser: User | null): boolean {
   if (!firebaseUser) return false;
-  if (firebaseUser.emailVerified) return true;
   const email = (firebaseUser.email || '').toLowerCase();
   const hasPasswordProvider = firebaseUser.providerData.some((p) => p.providerId === 'password');
-  return email === HIRA_ALLOWED_EMAIL && hasPasswordProvider;
+  if (email === HIRA_ALLOWED_EMAIL) return firebaseUser.emailVerified || hasPasswordProvider;
+  return email === BOOTSTRAP_ADMIN_EMAIL && firebaseUser.emailVerified;
 }
 
 interface AuthContextValue {
@@ -36,6 +39,7 @@ interface AuthContextValue {
   setReducedMotion: (val: boolean) => void;
   siteSettings: SiteSettings;
   signInEmail: (email: string, password: string) => Promise<void>;
+  signInEmailLink: (email: string) => Promise<void>;
   signInGoogle: () => Promise<void>;
   resendVerification: () => Promise<void>;
   signOut: () => Promise<void>;
@@ -180,6 +184,40 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+
+  const signInEmailLink = async (email: string) => {
+    setAuthError(null);
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!normalizedEmail) {
+      const error = new Error('Enter your email address first.');
+      setAuthError(error.message);
+      throw error;
+    }
+
+    try {
+      if (isSignInWithEmailLink(auth, window.location.href)) {
+        await signInWithEmailLink(auth, normalizedEmail, window.location.href);
+        window.localStorage.removeItem('hira.emailForSignIn');
+        window.history.replaceState({}, document.title, '/login');
+      } else {
+        await sendSignInLinkToEmail(auth, normalizedEmail, {
+          url: window.location.origin + '/login',
+          handleCodeInApp: true,
+        });
+        window.localStorage.setItem('hira.emailForSignIn', normalizedEmail);
+      }
+    } catch (err) {
+      const raw = err instanceof Error ? err.message : 'Passwordless sign-in failed.';
+      const msg = raw.includes('auth/operation-not-allowed')
+        ? 'Email link sign-in is not enabled in Firebase Console yet. Enable Authentication → Sign-in method → Email/Password → Email link (passwordless).'
+        : raw.includes('auth/unauthorized-continue-uri') || raw.includes('auth/invalid-continue-uri')
+        ? 'Add this website domain to Firebase Authentication → Settings → Authorized domains, then try again.'
+        : raw;
+      setAuthError(msg);
+      throw err;
+    }
+  };
+
   const signInGoogle = async () => {
     setAuthError(null);
     try {
@@ -221,6 +259,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setReducedMotion: setReducedMotionState,
       siteSettings,
       signInEmail,
+      signInEmailLink,
       signInGoogle,
       resendVerification,
       signOut,

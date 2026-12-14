@@ -78,6 +78,12 @@ export const PrivateMessagesPage: React.FC = () => {
         title={isBn ? 'ব্যক্তিগত বার্তা' : 'Private Communication'}
       />
 
+      <div className="mb-5 rounded-xl border border-slate-800 bg-[#0C1120]/70 px-4 py-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        {isBn
+          ? 'এখানে তুই নিজের মতো করে লিখতে পারিস। তোর মেসেজ Admin Inbox-এ যাবে, আর উত্তর হাতে লিখে দেওয়া হবে—এটি স্বয়ংক্রিয় AI কথোপকথন নয়।'
+          : 'Write in your own words. Your message goes to the Admin Inbox and replies are written manually; this is not an automated AI chat.'}
+      </div>
+
       <div className="border border-slate-800 bg-[#0C1120]/85 rounded-xl overflow-hidden">
         <div className="p-6 space-y-4 max-h-[500px] overflow-y-auto">
           {loading ? (
@@ -89,8 +95,8 @@ export const PrivateMessagesPage: React.FC = () => {
               title={isBn ? 'এখনো কোনো বার্তা আদান-প্রদান হয়নি' : 'No messages yet'}
               subtitle={
                 isBn
-                  ? 'ইচ্ছে হলে নিচের ঘরে নির্মাতার জন্য একটি বার্তা লিখে পাঠাতে পারো।'
-                  : 'Whenever you feel like leaving a note for The Creator, you can write below.'
+                  ? 'এখানে তুই নিজের মতো করে লিখতে পারিস। তোর পাঠানো মেসেজ Admin Inbox-এ পৌঁছাবে। উত্তর হাতে লিখে দেওয়া হবে। এটি স্বয়ংক্রিয় AI কথোপকথন নয়।'
+                  : 'Write whenever you like. Your message reaches the Admin Inbox and replies are written manually; this is not an automated AI chat.'
               }
             />
           ) : (

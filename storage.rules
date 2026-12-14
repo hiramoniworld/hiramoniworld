@@ -3,10 +3,16 @@ service firebase.storage {
   match /b/{bucket}/o {
     function isSignedIn() {
       return request.auth != null && (
-        request.auth.token.email_verified == true ||
         (
           request.auth.token.email == 'hiramoniworld@gmail.com' &&
-          request.auth.token.firebase.sign_in_provider == 'password'
+          (
+            request.auth.token.email_verified == true ||
+            request.auth.token.firebase.sign_in_provider == 'password'
+          )
+        ) ||
+        (
+          request.auth.token.email == 'hiramoniamar@gmail.com' &&
+          request.auth.token.email_verified == true
         )
       );
     }

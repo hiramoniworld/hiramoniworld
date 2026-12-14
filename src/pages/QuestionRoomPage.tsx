@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Bookmark, Lock, Share2, Trash2 } from 'lucide-react';
+import { Bookmark, Lock, Trash2 } from 'lucide-react';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { EmptyUniverseState } from '../components/EmptyUniverseState';
 import { SectionHeader } from '../components/SectionHeader';
@@ -25,7 +25,6 @@ export const QuestionRoomPage: React.FC = () => {
 
   const [activeQuestion, setActiveQuestion] = useState<QuestionItem | null>(null);
   const [draftText, setDraftText] = useState('');
-  const [shareWithCreator, setShareWithCreator] = useState(false);
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
@@ -49,7 +48,6 @@ export const QuestionRoomPage: React.FC = () => {
         setActiveQuestion(daily);
         const existing = map[daily.id];
         setDraftText(existing?.responseText || '');
-        setShareWithCreator(Boolean(existing?.isSharedWithAdmin));
       }
     } finally {
       setLoading(false);
@@ -77,7 +75,6 @@ export const QuestionRoomPage: React.FC = () => {
     setActiveQuestion(q);
     const existing = responses[q.id];
     setDraftText(existing?.responseText || '');
-    setShareWithCreator(Boolean(existing?.isSharedWithAdmin));
     setFeedback(null);
   };
 
@@ -93,8 +90,7 @@ export const QuestionRoomPage: React.FC = () => {
         user.uid,
         activeQuestion.id,
         draftText,
-        nextSaved,
-        shareWithCreator
+        nextSaved
       );
       const myResps = await listMyQuestionResponses(user.uid);
       const map: Record<string, PrivateQuestionResponse> = {};
@@ -113,7 +109,6 @@ export const QuestionRoomPage: React.FC = () => {
     await deleteDocumentById('privateQuestionResponses', deleteTargetId);
     setDeleteTargetId(null);
     setDraftText('');
-    setShareWithCreator(false);
     await loadData();
   };
 
@@ -124,8 +119,8 @@ export const QuestionRoomPage: React.FC = () => {
         title={isBn ? 'প্রশ্নের ঘর' : 'Question Room'}
         subtitle={
           isBn
-            ? 'ভাবনার কিছু প্রশ্ন। তুমি চাইলে উত্তর লিখতে পারো—তা সম্পূর্ণ তোমার একান্ত থাকবে, যতক্ষণ না তুমি নিজে শেয়ার করতে চাও।'
-            : 'Quiet questions for reflection. Your answers stay strictly private unless you explicitly choose to share a response.'
+            ? 'ভাবনার কিছু প্রশ্ন। তুই চাইলে উত্তর লিখতে পারিস—উত্তরগুলো শুধু তোর অ্যাকাউন্টেই থাকবে; Admin-ও দেখতে পারবে না।'
+            : 'Quiet questions for reflection. Your answers are private and visible only to your own account.'
         }
       />
 
@@ -285,21 +280,6 @@ export const QuestionRoomPage: React.FC = () => {
                       }
                       className="w-full p-4 rounded-lg bg-[#060810] border border-slate-800 text-sm sm:text-base text-slate-100 placeholder:text-slate-500 focus:border-amber-300 outline-none leading-relaxed"
                     />
-
-                    <label className="flex items-start gap-2.5 text-xs text-slate-400 cursor-pointer select-none">
-                      <input
-                        type="checkbox"
-                        checked={shareWithCreator}
-                        onChange={(e) => setShareWithCreator(e.target.checked)}
-                        className="mt-0.5 accent-amber-300"
-                      />
-                      <span className="flex items-center gap-1.5">
-                        <Share2 className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-                        {isBn
-                          ? 'শুধুমাত্র আমি চাইলে এই উত্তরটি নির্মাতার সাথে শেয়ার করো (ডিফল্টভাবে এটি একান্ত থাকে)'
-                          : 'Explicitly share this specific answer with The Creator (private by default)'}
-                      </span>
-                    </label>
 
                     <div className="flex items-center justify-between gap-4 pt-2">
                       <span className="text-xs text-amber-200">{feedback || ''}</span>

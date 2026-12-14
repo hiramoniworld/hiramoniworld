@@ -113,8 +113,8 @@ export const SoundOfMemoriesPage: React.FC = () => {
           title={isBn ? 'এখনো কোনো অডিও যোগ করা হয়নি' : 'No audio recordings yet'}
           subtitle={
             isBn
-              ? 'নির্মাতা যখন কোনো ভয়েস নোট বা সুর যোগ করবেন, তখন তা এখানে শোনা যাবে।'
-              : 'When The Creator publishes voice recordings or soundscapes, they will appear here.'
+              ? 'কিছু শব্দ শুধু শোনার জন্য নয়, মনে রাখার জন্যও থাকে। আসল অডিও যোগ হলে এখানে শোনা যাবে।'
+              : 'Some sounds are not only meant to be heard, but remembered. Real recordings will appear here when added.'
           }
         />
       ) : (

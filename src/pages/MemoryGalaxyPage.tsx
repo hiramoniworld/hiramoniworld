@@ -301,14 +301,18 @@ export const MemoryGalaxyPage: React.FC = () => {
                   {selected.images && selected.images.length > 0 ? (
                     <div className="grid grid-cols-1 gap-3">
                       {selected.images.map((imgUrl, i) => (
-                        <div
-                          key={`${selected.id}-img-${i}`}
-                          className="aspect-[4/3] rounded-lg overflow-hidden border border-slate-800"
-                        >
-                          <ResilientImage
-                            src={imgUrl}
-                            alt={`${pickText(language, selected.titleBn, selected.title)} (${i + 1})`}
-                          />
+                        <div key={`${selected.id}-img-${i}`} className="space-y-2">
+                          <div className="aspect-[4/3] rounded-lg overflow-hidden border border-slate-800">
+                            <ResilientImage
+                              src={imgUrl}
+                              alt={`${pickText(language, selected.titleBn, selected.title)} (${i + 1})`}
+                            />
+                          </div>
+                          {imgUrl.startsWith('/assets/hira-') ? (
+                            <p className="text-[11px] text-slate-500">
+                              {isBn ? 'প্রতীকী ইলাস্ট্রেশন · ব্যক্তিগত ছবি নয়' : 'Symbolic illustration · not a personal photograph'}
+                            </p>
+                          ) : null}
                         </div>
                       ))}
                     </div>

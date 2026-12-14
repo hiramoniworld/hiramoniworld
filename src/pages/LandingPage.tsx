@@ -1,8 +1,10 @@
 import React from 'react';
+import cosmosHero from '../assets/images/hira_cosmos_hero_1795638126660.jpg';
 import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useNavigate } from 'react-router-dom';
 import { ResilientImage } from '../components/ResilientMedia';
+import { OrbitalHero } from '../components/OrbitalHero';
 import { useAuth } from '../context/AuthContext';
 import { UI_COPY } from '../utils/i18n';
 
@@ -46,7 +48,7 @@ export const LandingPage: React.FC = () => {
         {/* Background Artwork with measured scrim */}
         <div className="absolute inset-0 z-0">
           <ResilientImage
-            src="/src/assets/images/hira_cosmos_hero_1795638126660.jpg"
+            src={cosmosHero}
             alt="HIRA cosmic astrolabe and deep space nebula"
             className="w-full h-full object-cover opacity-45"
           />
@@ -55,6 +57,8 @@ export const LandingPage: React.FC = () => {
             className="absolute inset-0 bg-gradient-to-b from-[#060810]/70 via-[#060810]/55 to-[#060810]"
           />
         </div>
+
+        <OrbitalHero />
 
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 14 }}

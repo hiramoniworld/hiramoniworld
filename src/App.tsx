@@ -18,6 +18,7 @@ import { TheMirrorPage } from './pages/TheMirrorPage';
 import { TimeMachinePage } from './pages/TimeMachinePage';
 import { UnfinishedStoryPage } from './pages/UnfinishedStoryPage';
 import { UniverseHubPage } from './pages/UniverseHubPage';
+import { UniverseRoomPage } from './pages/UniverseRoomPage';
 import { AdminPortalPage } from './pages/admin/AdminPortalPage';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -53,7 +54,7 @@ export default function App() {
                 path="/universe"
                 element={
                   <ProtectedRoute>
-                    <UniverseHubPage />
+                    <UniverseRoomPage />
                   </ProtectedRoute>
                 }
               />
@@ -149,6 +150,7 @@ export default function App() {
               {/* Hidden, Server-Verified Admin Route */}
               <Route path="/admin" element={<AdminPortalPage />} />
 
+              <Route path="/chambers" element={<ProtectedRoute><UniverseHubPage /></ProtectedRoute>} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </CosmicLayout>
